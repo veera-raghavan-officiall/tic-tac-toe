@@ -1,8 +1,8 @@
 /**
- * TicTacToeApp UC9 - Check Winning Condition
+ * TicTacToeApp UC10 - Detect Draw Condition
  * 
- * This class implements the logic to determine if the current player
- * has achieved three in a row horizontally, vertically, or diagonally.
+ * This class implements logic to check if the board is completely
+ * filled, which signifies a draw if no winning condition is met.
  * 
  * @author Developer
  * @version 1.0
@@ -10,48 +10,42 @@
 public class TicTacToeApp {
 
     public static void main(String[] args) {
-        // Sample winning board state
+        // Sample full board state with no winner
         char[][] board = {
-            {'X', 'X', 'X'},
-            {'-', 'O', '-'},
-            {'O', '-', '-'}
+            {'X', 'O', 'X'},
+            {'X', 'O', 'O'},
+            {'O', 'X', 'X'}
         };
 
-        // Flow: After each move -> rows, columns, diagonals checked
-        if (isWinner(board, 'X')) {
-            System.out.println("Player X has won!");
+        // Flow: Board checked -> no empty cells -> draw declared
+        if (isBoardFull(board)) {
+            System.out.println("The board is full. It's a draw!");
         } else {
-            System.out.println("No winner detected yet.");
+            System.out.println("Moves still available.");
         }
     }
 
     /**
-     * Key Concept: Pattern Matching & Loop-Based Checks
-     * Evaluates the board for any winning patterns for the given symbol.
+     * Key Concept: Loop Traversal & Boolean Flags
+     * Scans the 2D array for any remaining empty cells ('-').
+     * 
+     * @return boolean true if the board is full, false otherwise
      */
-    public static boolean isWinner(char[][] board, char sym) {
-        // 1. Key Concept: Loop-Based Checks (Rows and Columns)
+    public static boolean isBoardFull(char[][] board) {
+        // Key Concept: Boolean Flags
+        boolean full = true;
+
+        // Key Concept: Loop Traversal (Nested Loops)
         for (int i = 0; i < 3; i++) {
-            // Check Rows
-            if (board[i][0] == sym && board[i][1] == sym && board[i][2] == sym) {
-                return true;
+            for (int j = 0; j < 3; j++) {
+                // Key Concept: Counting Logic (Checking for specific value)
+                if (board[i][j] == '-') {
+                    // If even one empty cell is found, it is not a draw
+                    full = false;
+                    break; 
+                }
             }
-            // Check Columns
-            if (board[0][i] == sym && board[1][i] == sym && board[2][i] == sym) {
-                return true;
-            }
         }
-
-        // 2. Key Concept: Logical Conditions (Diagonals)
-        // Left-to-Right Diagonal
-        if (board[0][0] == sym && board[1][1] == sym && board[2][2] == sym) {
-            return true;
-        }
-        // Right-to-Left Diagonal
-        if (board[0][2] == sym && board[1][1] == sym && board[2][0] == sym) {
-            return true;
-        }
-
-        return false;
+        return full;
     }
 }
