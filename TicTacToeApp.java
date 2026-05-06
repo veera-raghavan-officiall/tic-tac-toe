@@ -1,71 +1,57 @@
 /**
- * TicTacToeApp UC8 - Continuous Turn-Based Game Loop
+ * TicTacToeApp UC9 - Check Winning Condition
  * 
- * This class manages the primary game loop, ensuring players alternate 
- * turns and the game continues until a terminal state is reached.
+ * This class implements the logic to determine if the current player
+ * has achieved three in a row horizontally, vertically, or diagonally.
  * 
  * @author Developer
  * @version 1.0
  */
 public class TicTacToeApp {
 
-    // Key Concept: Game State Flags
-    private static boolean gameRunning = true;
-    private static String currentPlayer = "User"; // Starting player from UC2
-
     public static void main(String[] args) {
-        char[][] board = initializeBoard(); // From UC1
+        // Sample winning board state
+        char[][] board = {
+            {'X', 'X', 'X'},
+            {'-', 'O', '-'},
+            {'O', '-', '-'}
+        };
 
-        System.out.println("--- Game Start ---");
-
-        // Key Concept: While Loop
-        // Key Requirement: Continue gameplay until win or draw is detected
-        while (gameRunning) {
-            System.out.println("\nTurn: " + currentPlayer);
-            displayBoard(board);
-
-            // Flow: Player move (UC3/UC7 logic would be called here)
-            // Simplified for logic demonstration:
-            simulateTurn(board);
-
-            // Flow: Check win/draw
-            if (checkGameOver(board)) {
-                // Key Requirement: Stop loop on win or draw
-                gameRunning = false;
-                displayBoard(board);
-                System.out.println("Game Over!");
-            } else {
-                // Flow: Switch turn
-                switchTurn();
-            }
+        // Flow: After each move -> rows, columns, diagonals checked
+        if (isWinner(board, 'X')) {
+            System.out.println("Player X has won!");
+        } else {
+            System.out.println("No winner detected yet.");
         }
     }
 
     /**
-     * Key Concept: Turn Switching
-     * Alternates the active actor between User and Computer.
+     * Key Concept: Pattern Matching & Loop-Based Checks
+     * Evaluates the board for any winning patterns for the given symbol.
      */
-    private static void switchTurn() {
-        // Key Requirement: Alternate turns
-        currentPlayer = (currentPlayer.equals("User")) ? "Computer" : "User";
-    }
+    public static boolean isWinner(char[][] board, char sym) {
+        // 1. Key Concept: Loop-Based Checks (Rows and Columns)
+        for (int i = 0; i < 3; i++) {
+            // Check Rows
+            if (board[i][0] == sym && board[i][1] == sym && board[i][2] == sym) {
+                return true;
+            }
+            // Check Columns
+            if (board[0][i] == sym && board[1][i] == sym && board[2][i] == sym) {
+                return true;
+            }
+        }
 
-    /**
-     * Placeholder for the win/draw detection logic.
-     */
-    private static boolean checkGameOver(char[][] board) {
-        // In a full implementation, this checks rows, cols, and diagonals
-        return false; 
-    }
+        // 2. Key Concept: Logical Conditions (Diagonals)
+        // Left-to-Right Diagonal
+        if (board[0][0] == sym && board[1][1] == sym && board[2][2] == sym) {
+            return true;
+        }
+        // Right-to-Left Diagonal
+        if (board[0][2] == sym && board[1][1] == sym && board[2][0] == sym) {
+            return true;
+        }
 
-    /**
-     * Simplified turn simulation for loop demonstration.
-     */
-    private static void simulateTurn(char[][] board) {
-        // Logic from UC3-UC7 would execute here
-        System.out.println(currentPlayer + " made a move.");
+        return false;
     }
-
-    private static char[][] initializeBoard() { return new char[3][3]; }
-    private static void displayBoard(char[][] board) { /* UC1 Logic */ }
 }
