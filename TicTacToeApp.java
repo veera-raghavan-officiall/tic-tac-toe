@@ -1,55 +1,38 @@
-import java.util.Random;
+import java.util.Scanner;
 
 /**
- * TicTacToeApp UC2 - Toss to Decide First Player
+ * TicTacToeApp UC3 - Accept User Slot Input
  * 
- * This class handles the random selection of which player goes first
- * and assigns symbols ('X' or 'O') based on the result.
+ * This class handles the interaction with the human player to 
+ * receive a slot number selection for their move.
  * 
  * @author Developer
  * @version 1.0
  */
 public class TicTacToeApp {
 
-    // Game State Variables
-    private static char playerSymbol;
-    private static char computerSymbol;
-    private static String currentPlayer;
+    private static Scanner sc = new Scanner(System.in);
 
     public static void main(String[] args) {
+        System.out.println("--- Player Turn ---");
         
-        System.out.println("--- Welcome to Tic-Tac-Toe ---");
+        // Key Requirement: Return the slot value
+        int selectedSlot = getUserInput();
         
-        // Key Requirement: Randomly decide who starts
-        performToss();
-
-        // Key Requirement: Store current player information
-        System.out.println("The toss result: " + currentPlayer + " starts first.");
-        System.out.println("Player Symbol: " + playerSymbol);
-        System.out.println("Computer Symbol: " + computerSymbol);
+        System.out.println("You selected slot: " + selectedSlot);
     }
 
     /**
-     * Uses Random Number Generation and Conditional Logic to determine
-     * the starting player and assign symbols (X or O).
+     * Key Concept: User Input Handling & Method Creation
+     * Reads an integer from the console and returns it.
+     * 
+     * @return int The slot number entered by the user
      */
-    private static void performToss() {
-        Random random = new Random();
+    public static int getUserInput() {
+        // Key Requirement: Read integer input
+        System.out.print("Enter a slot number (1-9) to place your mark: ");
+        int slot = sc.nextInt();
         
-        // Key Concept: Random Number Generation (0 or 1)
-        int toss = random.nextInt(2);
-
-        // Key Requirement: Assign symbols accordingly
-        if (toss == 0) {
-            // Case: Human Player wins the toss
-            currentPlayer = "User";
-            playerSymbol = 'X';
-            computerSymbol = 'O';
-        } else {
-            // Case: Computer wins the toss
-            currentPlayer = "Computer";
-            computerSymbol = 'X';
-            playerSymbol = 'O';
-        }
+        return slot;
     }
 }
