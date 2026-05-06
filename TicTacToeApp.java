@@ -1,8 +1,8 @@
 /**
- * TicTacToeApp UC5 - Validate User Move
+ * TicTacToeApp UC6 - Place Move on Board
  * 
- * This class implements validation logic to ensure that a move is 
- * within the 3x3 grid boundaries and the selected cell is empty.
+ * This class handles updating the game board state by placing the 
+ * current player's symbol in the specified row and column.
  * 
  * @author Developer
  * @version 1.0
@@ -10,44 +10,39 @@
 public class TicTacToeApp {
 
     public static void main(String[] args) {
-        // Sample 3x3 board from UC1
+        // Initial empty board from UC1
         char[][] board = {
-            {'-', 'X', '-'},
             {'-', '-', '-'},
-            {'-', '-', 'O'}
+            {'-', '-', '-'},
+            {'-', '-', '-'}
         };
 
-        int testRow = 0;
-        int testCol = 1;
+        // Simulated move data from UC4 and UC2
+        int targetRow = 1;
+        int targetCol = 1;
+        char symbol = 'X';
 
-        // Key Requirement: Row and column received -> validation performed
-        if (isValidMove(board, testRow, testCol)) {
-            System.out.println("Move accepted!");
-        } else {
-            System.out.println("Move rejected: Invalid index or cell already occupied.");
-        }
+        System.out.println("Placing '" + symbol + "' at [" + targetRow + "][" + targetCol + "]...");
+
+        // Key Requirement: Update board correctly
+        placeMove(board, targetRow, targetCol, symbol);
+
+        // Verify update
+        System.out.println("Board Updated: Cell [1][1] is now " + board[1][1]);
     }
 
     /**
-     * Key Concept: Defensive Programming & Boundary Checking
-     * Validates if the move is legal.
+     * Key Concept: State Update & Array Indexing
+     * Updates the 2D array with the given symbol.
      * 
-     * @return boolean true if move is accepted, false if rejected
+     * @param board The 3x3 game board
+     * @param row The row index (0-2)
+     * @param col The column index (0-2)
+     * @param symbol The player's symbol ('X' or 'O')
      */
-    public static boolean isValidMove(char[][] board, int row, int col) {
-        
-        // Key Requirement: Row and column must be 0–2
-        // Key Concept: Boundary Checking
-        if (row < 0 || row > 2 || col < 0 || col > 2) {
-            return false;
-        }
-
-        // Key Requirement: Cell must be empty (marked with '-')
-        // Key Concept: Conditional Logic
-        if (board[row][col] != '-') {
-            return false;
-        }
-
-        return true;
+    public static void placeMove(char[][] board, int row, int col, char symbol) {
+        // Key Concept: Array Indexing
+        // Directly modifies the state of the board object
+        board[row][col] = symbol;
     }
 }
