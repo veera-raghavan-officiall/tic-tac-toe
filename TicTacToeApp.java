@@ -1,79 +1,71 @@
-import java.util.Random;
-
 /**
- * TicTacToeApp UC7 - Computer Makes a Random Move (Easy Level)
+ * TicTacToeApp UC8 - Continuous Turn-Based Game Loop
  * 
- * This class automates the computer's turn by generating random 
- * slots until a valid move is found.
+ * This class manages the primary game loop, ensuring players alternate 
+ * turns and the game continues until a terminal state is reached.
  * 
  * @author Developer
  * @version 1.0
  */
 public class TicTacToeApp {
 
+    // Key Concept: Game State Flags
+    private static boolean gameRunning = true;
+    private static String currentPlayer = "User"; // Starting player from UC2
+
     public static void main(String[] args) {
-        // Sample board state
-        char[][] board = {
-            {'X', '-', '-'},
-            {'-', 'O', '-'},
-            {'-', '-', '-'}
-        };
-        char computerSymbol = 'O';
+        char[][] board = initializeBoard(); // From UC1
 
-        System.out.println("Computer is thinking...");
-        
-        // Flow: Computer turn -> random slot generated -> converted -> validated -> placed
-        computerMove(board, computerSymbol);
-        
-        // Display result (reusing UC1 logic)
-        displayBoard(board);
-    }
+        System.out.println("--- Game Start ---");
 
-    /**
-     * Key Concept: Logic Reuse & Loop Until Valid
-     * Manages the computer's turn logic.
-     */
-    public static void computerMove(char[][] board, char symbol) {
-        Random rand = new Random();
-        boolean placed = false;
+        // Key Concept: While Loop
+        // Key Requirement: Continue gameplay until win or draw is detected
+        while (gameRunning) {
+            System.out.println("\nTurn: " + currentPlayer);
+            displayBoard(board);
 
-        // Key Concept: Loop Until Valid
-        while (!placed) {
-            // Key Requirement: Generate slot 1–9
-            int slot = rand.nextInt(9) + 1; 
+            // Flow: Player move (UC3/UC7 logic would be called here)
+            // Simplified for logic demonstration:
+            simulateTurn(board);
 
-            // Key Concept: Logic Reuse (Calling UC4 Utility Methods)
-            int row = getRow(slot);
-            int col = getColumn(slot);
-
-            // Key Requirement: Ensure move validity (Calling UC5 Method)
-            if (isValidMove(board, row, col)) {
-                // Logic Reuse (Calling UC6 Method)
-                placeMove(board, row, col, symbol);
-                System.out.println("Computer placed '" + symbol + "' in slot " + slot);
-                placed = true;
+            // Flow: Check win/draw
+            if (checkGameOver(board)) {
+                // Key Requirement: Stop loop on win or draw
+                gameRunning = false;
+                displayBoard(board);
+                System.out.println("Game Over!");
+            } else {
+                // Flow: Switch turn
+                switchTurn();
             }
         }
     }
 
-    // --- Reused Utility Methods from UC4, UC5, and UC6 ---
-
-    public static int getRow(int slot) { return (slot - 1) / 3; }
-    
-    public static int getColumn(int slot) { return (slot - 1) % 3; }
-
-    public static boolean isValidMove(char[][] board, int row, int col) {
-        return board[row][col] == '-';
+    /**
+     * Key Concept: Turn Switching
+     * Alternates the active actor between User and Computer.
+     */
+    private static void switchTurn() {
+        // Key Requirement: Alternate turns
+        currentPlayer = (currentPlayer.equals("User")) ? "Computer" : "User";
     }
 
-    public static void placeMove(char[][] board, int row, int col, char symbol) {
-        board[row][col] = symbol;
+    /**
+     * Placeholder for the win/draw detection logic.
+     */
+    private static boolean checkGameOver(char[][] board) {
+        // In a full implementation, this checks rows, cols, and diagonals
+        return false; 
     }
 
-    public static void displayBoard(char[][] board) {
-        for (char[] row : board) {
-            for (char cell : row) System.out.print(cell + " ");
-            System.out.println();
-        }
+    /**
+     * Simplified turn simulation for loop demonstration.
+     */
+    private static void simulateTurn(char[][] board) {
+        // Logic from UC3-UC7 would execute here
+        System.out.println(currentPlayer + " made a move.");
     }
+
+    private static char[][] initializeBoard() { return new char[3][3]; }
+    private static void displayBoard(char[][] board) { /* UC1 Logic */ }
 }
