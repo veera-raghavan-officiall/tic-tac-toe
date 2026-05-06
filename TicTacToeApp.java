@@ -1,48 +1,55 @@
+import java.util.Random;
+
 /**
- * TicTacToeApp UC1 - Display Empty Board
+ * TicTacToeApp UC2 - Toss to Decide First Player
  * 
- * This class initializes a 3x3 character array representing the game board,
- * populates it with '-' symbols, and prints it to the console.
+ * This class handles the random selection of which player goes first
+ * and assigns symbols ('X' or 'O') based on the result.
  * 
  * @author Developer
  * @version 1.0
  */
 public class TicTacToeApp {
 
+    // Game State Variables
+    private static char playerSymbol;
+    private static char computerSymbol;
+    private static String currentPlayer;
+
     public static void main(String[] args) {
-        // Key Requirement: Create a 3x3 character array
-        char[][] board = new char[3][3];
+        
+        System.out.println("--- Welcome to Tic-Tac-Toe ---");
+        
+        // Key Requirement: Randomly decide who starts
+        performToss();
 
-        // Key Requirement: Initialize all cells with '-'
-        initializeBoard(board);
-
-        // Key Requirement: Print the board clearly
-        displayBoard(board);
+        // Key Requirement: Store current player information
+        System.out.println("The toss result: " + currentPlayer + " starts first.");
+        System.out.println("Player Symbol: " + playerSymbol);
+        System.out.println("Computer Symbol: " + computerSymbol);
     }
 
     /**
-     * Fills the 2D array with hyphens to represent an empty state.
+     * Uses Random Number Generation and Conditional Logic to determine
+     * the starting player and assign symbols (X or O).
      */
-    private static void initializeBoard(char[][] board) {
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
-                board[i][j] = '-';
-            }
-        }
-    }
+    private static void performToss() {
+        Random random = new Random();
+        
+        // Key Concept: Random Number Generation (0 or 1)
+        int toss = random.nextInt(2);
 
-    /**
-     * Iterates through the 2D array and prints the board with spacing.
-     */
-    private static void displayBoard(char[][] board) {
-        System.out.println("--- Tic-Tac-Toe Board ---");
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
-                // Print each cell followed by a space for clarity
-                System.out.print(board[i][j] + " ");
-            }
-            // New line after each row
-            System.out.println();
+        // Key Requirement: Assign symbols accordingly
+        if (toss == 0) {
+            // Case: Human Player wins the toss
+            currentPlayer = "User";
+            playerSymbol = 'X';
+            computerSymbol = 'O';
+        } else {
+            // Case: Computer wins the toss
+            currentPlayer = "Computer";
+            computerSymbol = 'X';
+            playerSymbol = 'O';
         }
     }
 }
