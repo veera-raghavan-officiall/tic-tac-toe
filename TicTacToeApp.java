@@ -1,38 +1,41 @@
-import java.util.Scanner;
-
 /**
- * TicTacToeApp UC3 - Accept User Slot Input
+ * TicTacToeApp UC4 - Convert Slot Number to Board Index
  * 
- * This class handles the interaction with the human player to 
- * receive a slot number selection for their move.
+ * This class provides mathematical mapping to convert a user-friendly
+ * slot number (1-9) into zero-based row and column indices.
  * 
  * @author Developer
  * @version 1.0
  */
 public class TicTacToeApp {
 
-    private static Scanner sc = new Scanner(System.in);
-
     public static void main(String[] args) {
-        System.out.println("--- Player Turn ---");
+        int slot = 5; // Example user input from UC3
         
-        // Key Requirement: Return the slot value
-        int selectedSlot = getUserInput();
+        System.out.println("User selected slot: " + slot);
         
-        System.out.println("You selected slot: " + selectedSlot);
+        // Key Requirement: Convert slot (1-9) to valid indices
+        int row = getRow(slot);
+        int col = getColumn(slot);
+        
+        System.out.println("Mapped to Board Index: [" + row + "][" + col + "]");
     }
 
     /**
-     * Key Concept: User Input Handling & Method Creation
-     * Reads an integer from the console and returns it.
-     * 
-     * @return int The slot number entered by the user
+     * Key Concept: Mathematical Mapping & Division
+     * Calculates the row index using zero-based indexing.
      */
-    public static int getUserInput() {
-        // Key Requirement: Read integer input
-        System.out.print("Enter a slot number (1-9) to place your mark: ");
-        int slot = sc.nextInt();
-        
-        return slot;
+    public static int getRow(int slot) {
+        // (slot - 1) converts 1-9 to 0-8 range
+        return (slot - 1) / 3;
+    }
+
+    /**
+     * Key Concept: Division and Modulo
+     * Calculates the column index using the remainder.
+     */
+    public static int getColumn(int slot) {
+        // (slot - 1) converts 1-9 to 0-8 range
+        return (slot - 1) % 3;
     }
 }
